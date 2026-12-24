@@ -1,18 +1,43 @@
-// Menu on smaller screens
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const menu = one('.menu');
-const nav = one('nav');
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded',open);
-  nav.classList.toggle('open',open);
-}
-menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
-document.addEventListener('click',e=>{if (!menu.contains(e.target)) toggleMenu(false)});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && nav.classList.contains('open')) {toggleMenu(false);menu.focus()}
-});
 
+// Keep the menu button in one place in the DOM for touch and keyboard users.
+function setUpNavigation(doc) {
+  const win = doc.defaultView;
+  const menu = doc.querySelector('.menu');
+  const bar = menu.closest('.menubar');
+  const nav = doc.getElementById('nav');
+  const name = doc.querySelector('.identity h1');
+  const phone = win.matchMedia('(max-width: 740px)');
+
+  function syncBar() {
+    const scrolled = phone.matches && !doc.body.classList.contains('free') &&
+      name.getBoundingClientRect().bottom <= 0;
+    bar.classList.toggle('is-compact', phone.matches && (scrolled || nav.classList.contains('open')));
+  }
+  function toggleMenu(open) {
+    menu.setAttribute('aria-expanded', open);
+    nav.classList.toggle('open', open);
+    syncBar();
+  }
+  menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
+  doc.addEventListener('click', e => {
+    if (nav.classList.contains('open') && !menu.contains(e.target)) toggleMenu(false);
+  });
+  doc.addEventListener('focusin', e => {
+    if (nav.classList.contains('open') && !bar.contains(e.target)) toggleMenu(false);
+  });
+  doc.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      toggleMenu(false);
+      menu.focus({preventScroll: true});
+    }
+  });
+  phone.addEventListener('change', () => toggleMenu(false));
+  for (const type of ['scroll', 'resize', 'pageshow']) win.addEventListener(type, syncBar, {passive:true});
+  syncBar();
+}
+setUpNavigation(document);
 
 // Keep the current section highlighted as visitors scroll
 const sections=all('nav a:not([hidden])');
