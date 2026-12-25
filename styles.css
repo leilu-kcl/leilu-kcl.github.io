@@ -627,7 +627,7 @@ footer a:hover {
     align-items: flex-start;
   }
 
-  /* Two filter buttons per row */
+  /* Let the topic buttons wrap. Phone sizes and order are at the end of the file. */
   .tabs {
     display: flex;
     flex-direction: row;
@@ -1757,12 +1757,12 @@ main h2 {
 /* PUBLICATION FILTERS - edit the four names inside quotes, or use Designer.html. */
 #publications {
   --filter-1-name: "Clinical AI";  /* Button 1 after All. Keep the quotes. */
-  --filter-2-name: "Machine Learning";  /* Button 2 after All. Keep the quotes. */
-  --filter-3-name: "Wearable Computing";  /* Button 3 after All. Keep the quotes. */
+  --filter-2-name: "Machine Learning";  /* Topic 2, shown third after All on phones. Keep the quotes. */
+  --filter-3-name: "Wearable Computing";  /* Topic 3, shown second after All on phones. Keep the quotes. */
   --filter-4-name: "Health Data Science";  /* Button 4 after All. Keep the quotes. */
-  --filter-size: 0.94rem;           /* Label size on all five buttons. */
+  --filter-size: 0.94rem;           /* Desktop text. See --phone-filter-size below. */
   --filter-radius: 5px;             /* Use 2rem for pill-shaped buttons. */
-  --filter-gap: 6px;                /* Distance between buttons. */
+  --filter-gap: 6px;                /* Desktop spacing. See --phone-filter-row-gap below. */
   --filter-active: #edf0f3;         /* Selected button background. */
   --filter-active-text: var(--ink); /* Selected button text. */
 }
@@ -1872,7 +1872,7 @@ main h2 {
     --phone-paper-size: 1rem;         /* Paper titles in List, Compact and Cards */
     --phone-summary-size: .9375rem;   /* Research summary below each citation */
     --phone-detail-size: .9375rem;    /* Profile, journals and short descriptions */
-    --phone-meta-size: .875rem;       /* Citation, date and filter text */
+    --phone-meta-size: .875rem;       /* Citations and dates. For filters see --phone-filter-size. */
     --phone-grant-title-size: 1rem;   /* Funding project titles, e.g. EMBRACE */
     --phone-service-role-size: 1rem;  /* Editorial and service roles, e.g. Associate Editor */
   }
@@ -1995,10 +1995,10 @@ main h2 {
   #publications .stats { display: none; }
   #publications .pubhead { gap: .1rem 1rem; }
   #publications .pubhead a { font-size: var(--phone-detail-size); }
-  /* Publication filter sizes are set with the other button rules below. */
+  /* Phone publication filters use the settings on lines 2253 to 2255. */
   #publications .filter {
     text-align: center;
-    font-size: min(var(--filter-size, .94rem), var(--phone-meta-size));
+    white-space: normal;
     line-height: 1.3;
     overflow-wrap: anywhere;
     text-wrap: balance;
@@ -2097,12 +2097,12 @@ main h2 {
     margin-top: 0;
   }
   #research .fields [data-filter] { margin: 0; min-height: 44px; }
-  #publications .filter { min-width: 40px; min-height: 40px; padding: .35rem .6rem; }
-  @container (max-width: 20rem) {
-    #publications .filter { padding-inline: .35rem; }
-  }
   /* Extend the tap area around each DOI without enlarging its visible border. */
-  #publications .doi::after { content: ""; position: absolute; inset: -5px -1px; }
+  #publications .doi::after {
+    content: "";
+    position: absolute;
+    inset: -5px -1px;
+  }
 }
 
 /* PHONE NAVIGATION
@@ -2245,4 +2245,49 @@ main h2 {
   body[data-layout="Sidebar"] nav a:focus-visible {
     outline-offset: -2px;
   }
+}
+
+/* Compact publication filters on phones */
+@media screen and (max-width: 740px) {
+  #publications {
+    --phone-filter-size: .8125rem;  /* 13px at the default text size */
+    --phone-filter-height: 30px;    /* Minimum visible height */
+    --phone-filter-row-gap: 6px;    /* Space between the two rows */
+  }
+  #publications .pubhead { margin-bottom: .5rem; }
+  #publications .tools .tabs {
+    max-width: min(100%, 20rem);
+    gap: var(--phone-filter-row-gap) 6px;
+    reading-flow: flex-visual;
+  }
+  #publications .filter {
+    position: relative;
+    font-size: var(--phone-filter-size);
+    min-height: var(--phone-filter-height);
+    min-width: 32px;
+    padding: .25rem .4375rem;
+  }
+  @container (max-width: 19rem) {
+    #publications .filter { padding-inline: .3125rem; }
+  }
+  /* Extend each tap target towards the outside of its row. */
+  #publications .filter::after {
+    content: "";
+    position: absolute;
+    inset: -8px -2px -4px;
+  }
+  #publications .filter:is([data-topic="Machine Learning"], [data-topic="Health Data Science"])::after {
+    inset-block: -4px -8px;
+  }
+  /* Leave room for extra rows when the reader enlarges text. */
+  @container (width < 17rem) {
+    #publications .tools .tabs { row-gap: 10px; }
+    #publications .tabs .filter::after { inset-block: -6px; }
+  }
+  #publications .filter[data-topic="All"]::after {
+    inset-inline: -5px;
+  }
+  /* Reorder only the buttons on screen. Topic keys and paper assignments stay fixed. */
+  #publications .filter[data-topic="Machine Learning"] { order: 1; }
+  #publications .filter[data-topic="Health Data Science"] { order: 2; }
 }
