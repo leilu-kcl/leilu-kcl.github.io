@@ -2164,3 +2164,85 @@ main h2 {
   #contact .address-comma, #contact .postal-address br { display: none; }
   #contact [data-address-line] { display: block; }
 }
+
+/* Desktop sidebar. The mobile menu keeps its existing layout. */
+@media screen and (min-width: 921px) {
+  body[data-layout="Sidebar"] header {
+    --nav-inset: .875rem;
+    padding-inline-start: var(--nav-inset);
+    padding-block-start: clamp(1.125rem, calc(8vh - 2rem), 3.125rem);
+  }
+  body[data-layout="Sidebar"] .hero {
+    gap: clamp(.7rem, calc(3vh - .5rem), 1.1rem);
+    padding-bottom: clamp(.85rem, calc(3vh - .4rem), 1.25rem);
+    margin-bottom: clamp(.65rem, calc(3vh - .6rem), 1rem);
+  }
+  body[data-layout="Sidebar"] .identity {
+    max-width: 100%;
+  }
+  body[data-layout="Sidebar"] .role {
+    margin-block: .46rem .12rem;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  body[data-layout="Sidebar"] .identity p + p {
+    line-height: 1.4;
+  }
+  body[data-layout="Sidebar"] .hero .links {
+    gap: clamp(.27rem, calc(2vh - .55rem), .55rem);
+    margin-top: clamp(.65rem, calc(3vh - .5rem), 1rem);
+  }
+  body[data-layout="Sidebar"] .links a {
+    color: var(--text);
+    font-weight: 500;
+    min-height: 24px;
+    gap: .6rem;
+    max-width: 100%;
+    text-underline-offset: .18em;
+  }
+  body[data-layout="Sidebar"] .links a svg {
+    color: var(--wine);
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+  }
+  body[data-layout="Sidebar"] .links a:is(:hover,:focus-visible) {
+    color: var(--wine);
+  }
+  body[data-layout="Sidebar"] nav {
+    margin-inline-start: calc(-1 * var(--nav-inset));
+  }
+  body[data-layout="Sidebar"] nav a {
+    position: relative;
+    border: 0;
+    padding-block: clamp(.28rem, calc(3.2vh - 1.01rem), .59rem);
+    padding-inline: var(--nav-inset) .4rem;
+    border-radius: .32rem;
+    overflow-wrap: anywhere;
+  }
+  body[data-layout="Sidebar"] nav a:hover {
+    color: var(--ink);
+    background: var(--soft);
+  }
+  body[data-layout="Sidebar"] nav a[aria-current] {
+    color: var(--wine);
+    background: color-mix(in srgb, var(--wine) 5%, var(--paper));
+    font-weight: 650;
+  }
+  body[data-layout="Sidebar"] nav a[aria-current]::before {
+    content: "";
+    position: absolute;
+    inset: 22% auto 22% 0;
+    width: 3px;
+    border-radius: 3px;
+    background: currentColor;
+  }
+  body[data-layout="Sidebar"] header a:focus-visible {
+    color: var(--wine);
+    outline: 2px solid var(--wine);
+    outline-offset: 2px;
+  }
+  body[data-layout="Sidebar"] nav a:focus-visible {
+    outline-offset: -2px;
+  }
+}
