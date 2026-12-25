@@ -26,7 +26,7 @@
   --headline: var(--bodyfont);  /* Section headings */
   --serif: Georgia,"Times New Roman",serif;  /* Your name */
   --titles: var(--serif);  /* Paper and grant titles */
-  --align: justify;  /* About text. Choose left or justify */
+  --align: left;  /* About text. Choose left or justify */
   --section-heading-size: 1.4rem;  /* All section names. Phone headings scale from this size. */
 }
 
@@ -244,7 +244,7 @@ a:not(.brand) svg {
   font-size: 1.065rem;
 }
 #about p {
-  text-align: justify;
+  /* The desktop alignment on line 772 uses --align from line 29. */
   hyphens: auto;
 }
 #about p a {
