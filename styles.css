@@ -19,7 +19,7 @@
   --paper: #fff;  /* Background */
   --soft: #f5f7fa;  /* Soft panels */
   --line: #d6d9e0;  /* Dividing lines */
-
+  --heading-gap: 1.5rem;  /* Space below each section heading. See line 1894 for phones. */
   /* Typography */
   --scale: 100%;  /* 100% follows the browser default */
   --bodyfont: "Segoe UI","Helvetica Neue",Arial,sans-serif;  /* Paragraphs */
@@ -27,7 +27,7 @@
   --serif: Georgia,"Times New Roman",serif;  /* Your name */
   --titles: var(--serif);  /* Paper and grant titles */
   --align: justify;  /* About text. Choose left or justify */
-  --section-heading-size: 1.5rem;  /* All section names. Phone headings scale from this size. */
+  --section-heading-size: 1.4rem;  /* All section names. Phone headings scale from this size. */
 }
 
 /* BASE STYLES */
@@ -65,7 +65,7 @@ h2 {  /* See --section-heading-size in Typography above. */
   font-size: var(--section-heading-size);
   line-height: 1.15;
   letter-spacing: -.04em;
-  margin-bottom: 1.48rem;
+  margin-bottom: var(--heading-gap);
 }
 h3 {  /* h3 introduces one topic, paper or role inside a section. */
   font-size: 1.02rem;
@@ -257,7 +257,7 @@ a:not(.brand) svg {
 #opportunities h3 {
   margin-bottom: .65rem;
 }
-
+#opportunities article + article { margin-top: clamp(1.35rem, 3vw, 2rem); }
 /* News */
 #news ul {
   list-style: none;
@@ -288,16 +288,16 @@ a:not(.brand) svg {
   color: var(--ink);
   text-decoration-color: #757888;
 }
-.section {
-  padding: 3rem 0;
+.section, #contact > .wrap {
+  padding-inline: 0;
   border-top: 1px solid var(--line);
 }
-#publications {
-  border-top: 2px solid var(--ink);
-  padding-top: 2.45rem;
+#main > .section:nth-child(1 of section:not([hidden])),
+#main > :nth-child(1 of section:not([hidden])) > .section {
+  border-top: 0;
 }
 .pubhead {
-  margin-bottom: 1.65rem;
+  margin-bottom: var(--heading-gap);
 }
 .pubhead h2 {
   margin: 0;
@@ -444,22 +444,22 @@ details p {
   max-width: 56rem;
   margin-top: 1rem;
 }
+/* Opportunities and contact */
 #opportunities {
-  background: var(--soft);
+  background: none;
 }
-#opportunities .section {
-  border: none;
-}
-footer {
-  background: var(--ink);
-  padding: 2.65rem 0;
-  color: white;
+
+/* The inner wrap aligns the address divider with the text column. */
+#contact {
+  background: var(--paper);
+  padding: 0;
+  color: var(--ink);
 }
 footer .wrap {
   grid-template-columns: minmax(0,1fr);
 }
 footer p,footer a {
-  color: #f4f6fb;
+  color: var(--text);
   font-size: .99rem;
 }
 footer a {
@@ -470,9 +470,9 @@ footer a:hover {
   text-decoration: underline;
 }
 #contact .wrap > div {
-  display: flex;
-  flex-flow: row wrap;
-  gap: .5rem 1.6rem;  /* Rows, then columns. Links sit below the address. */
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,max-content));
+  --profile-gap: 1.6rem;  /* Space between the academic profile links. */
 }
 @media(max-width:1000px) {
   .wrap {
@@ -607,10 +607,10 @@ footer a:hover {
   }
   h2 {
     overflow-wrap: anywhere;
-    margin-bottom: 1.15rem;
+    /* Heading gaps follow the shared desktop and phone settings. */
   }
   #news {
-    border-top: 1px solid var(--line);
+    /* News follows the shared section divider. */
     min-width: 0;
   }
   #news .story {
@@ -754,7 +754,7 @@ h2,h3,.paper h3 {
 .hero {
   padding-block: calc(var(--space)*.8);
 }
-.section {
+.section, #contact > .wrap {
   padding-block: var(--space);
 }
 .intro {
@@ -765,8 +765,8 @@ h2,h3,.paper h3 {
 .hero+.intro {
   border-top: none;
 }
-#publications {
-  padding-top: calc(var(--space)*.86);
+.citation em:has(~ data[data-note]) {
+  margin-inline-end: .3em;
 }
 #about p {
   text-align: var(--align);
@@ -1043,7 +1043,7 @@ nav a[aria-current] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: var(--heading-gap);
 }
 .headline h2 {
   margin: 0;
@@ -1136,11 +1136,11 @@ nav a[aria-current] {
 .section p {
   font-size: 1.03rem;  /* Standard paragraph size. Special sections can override this. */
 }
-#opportunities {
-  background: none;
+body:not([data-pubs="Cards"]) #publications .paper:not(:has(~ :is(.paper,.stats):not([hidden]))) {
+  padding-bottom: 0;
 }
-#opportunities .section {
-  border-top: 1px solid var(--line);
+body[data-pubs="Cards"] #publications .paper:not(:has(~ :is(.paper,.stats):not([hidden]))) {
+  margin-bottom: 0;
 }
 .stats {
   flex-wrap: wrap;
@@ -1302,29 +1302,29 @@ footer .wrap {
     grid-column: 2;
     min-width: 0;
   }
-  [data-layout="Sidebar"] main>.section:first-child {
-    border-top: none;
+  [data-layout="Sidebar"] main > .section:nth-child(1 of section:not([hidden])),
+  [data-layout="Sidebar"] main > :nth-child(1 of section:not([hidden])) > .section {
     padding-top: clamp(28px,5vh,54px);
   }
 
   /* In Designer, select Design > Typography > Section heading size.
      Choose Use CSS to follow --section-heading-size on every screen,
      including the first section in the sidebar layout. */
-  [data-layout="Sidebar"] footer {
-    background: var(--paper);
-    border-top: 2px solid var(--ink);
-    color: var(--ink);
-  }
-  [data-layout="Sidebar"] footer :is(a,p) {
-    color: var(--text);
-  }
-  [data-layout="Sidebar"] footer a:hover {
-    color: var(--wine);
-  }
   [data-layout="Sidebar"] .stats small {
     margin-left: auto;
   }
 }
+#contact h3 {
+  margin-bottom: .65rem;
+}
+#contact .wrap a {
+  position: relative;
+  color: var(--wine);
+  font-weight: 600;
+}
+#contact .wrap > div { gap: .5rem var(--profile-gap); }
+#contact p { font-size: .96rem; }
+
 @media screen and (min-width:921px) and (max-height:820px) {
   [data-layout="Sidebar"] header {
     padding-top: 24px;
@@ -1365,7 +1365,7 @@ footer .wrap {
     max-width: 100%;
   }
   #contact .wrap > div {
-    gap: .5rem 1.2rem;
+    --profile-gap: 1.2rem;
   }
   #contact .wrap > div a {
     padding-block: .15rem;
@@ -1662,7 +1662,7 @@ main h2 {
   }
 }
 
-/* TEACHING AND EDITORIAL SERVICE — edit the values in these three blocks. */
+/* TEACHING AND EDITORIAL SERVICE */
 #teaching {
   --teaching-date-width: 7rem;     /* Width of the date column. */
   --teaching-date-gap: 1rem;       /* Horizontal space before the course title. */
@@ -1679,25 +1679,25 @@ main h2 {
   --service-text-size: 1rem;       /* Journal or event, e.g. JACC. */
 }
 
-#teaching, #service {
-  /* Section headings use the site-wide h2 rules. */
-  --entry-rule: 1px solid #222222; /* Underline. Use none to hide it. */
-  --entry-section-space: 1.65rem;  /* Space above and below each section. */
+/* SECTION SPACING
+   Teaching and service use the standard .section styles.
+   Line 10 sets space above and below a section.
+   Line 21 controls divider colour and line 22 sets the heading gap.
+   Lines 1891 and 1894 adjust spacing on phones.
+*/
+
+/* List formats are under Layout and Section formats in Designer. */
+:is(#teaching,#service) .cv-entry > * {
+  /* Let long course titles and journal names wrap within their column. */
+  min-width: 0;
 }
 
-/* List layout — choose a format under Layout → Section formats in Designer.html. */
-:is(#teaching,#service)[data-list-format] {
-  border-top: 0;
-  padding-block: var(--entry-section-space,1.65rem);
+/* An empty description should leave no extra space before the next row. */
+:is(#teaching,#service) .cv-entry p:empty {
+  display: none;
 }
-:is(#teaching,#service)[data-list-format] > h2 {
-  /* Only the underline and spacing are specific to these lists. */
-  /* See the main h2 rule for typography. */
-  color: var(--ink,#191d35);
-  padding-bottom: .5rem;
-  border-bottom: var(--entry-rule,1px solid currentColor);
-  margin: 0 0 1.3rem;
-}
+
+/* The row gap comes from the --entry-gap setting for the chosen section. */
 :is(#teaching,#service) .cv-entry {
   margin: 0;
   break-inside: avoid;
@@ -1824,9 +1824,9 @@ main h2 {
    For a custom underline, copy this rule outside the comment.
    #service .cv-entry p a { text-decoration: underline; color: var(--wine); }
 
-   Save changes and refresh the page. In Designer choose Connect folder and
-   select website to preview your stylesheet. A standalone HTML export embeds
-   a copy of the CSS. Export again to include later changes.
+   Designer follows website/styles.css automatically. Keep the website folder
+   beside Designer.html when moving the project. For a standalone HTML copy,
+   choose the CSS file when prompted and export again after later changes.
 */
 
 /* Keep profile links below the portrait between the phone and desktop layouts. */
@@ -1866,7 +1866,7 @@ main h2 {
 @media (max-width: 740px) {
   body[data-layout] {
     --phone-name-size: clamp(1.75rem, 7.7vw, 1.875rem);  /* 28–30px */
-    --phone-heading-size: clamp(1rem, calc(var(--section-heading-size, 1.5rem) * .916667), 1.625rem);
+    --phone-heading-size: clamp(1rem, calc(var(--section-heading-size, 1.5rem) * .85), 1.625rem);
     --phone-body-size: 1rem;          /* Biography, news and other paragraphs */
     --phone-entry-size: 1rem;    /* Research topics, courses and awards 1.0625 */
     --phone-paper-size: 1rem;         /* Paper titles in List, Compact and Cards */
@@ -1887,11 +1887,11 @@ main h2 {
     letter-spacing: -.025em;
     text-wrap: balance;
   }
-  #main .section, #main #publications {
+  #main .section, #contact > .wrap {
     padding-block: min(var(--space, 2.5rem), 1.6rem);
   }
-  #main .section > h2, #main .headline {
-    margin-bottom: .9rem;
+  #main {
+    --heading-gap: .9rem;
   }
   #main .section p, #news li {
     font-size: var(--phone-body-size);
@@ -1902,7 +1902,7 @@ main h2 {
     hyphens: manual;
     text-wrap: pretty;
   }
-  #about p + p, #students p + p { margin-top: .85rem; }
+  #about p + p, #opportunities p + p { margin-top: .85rem; }
 
   /* The header and its menu stay usable when text is enlarged. */
   header > .menubar {
@@ -1961,11 +1961,11 @@ main h2 {
   }
   #news time { margin-bottom: .22rem; }
   #news summary { min-height: 44px; }
-  #main :is(.fields, .grant, .cv-entry, .columns, #students) h3 {
+  #main :is(.fields, .grant, .cv-entry, .columns, #opportunities) h3 {
     line-height: 1.32;
     text-wrap: pretty;
   }
-  #main :is(.fields, #awards .grant, #teaching .cv-entry, .columns, #students) h3 {
+  #main :is(.fields, #awards .grant, #teaching .cv-entry, .columns, #opportunities) h3 {
     font-size: var(--phone-entry-size);
   }
   #main #funding .grant h3 {
@@ -1993,7 +1993,7 @@ main h2 {
 
   /* Publications. Use All to restore the full list. */
   #publications .stats { display: none; }
-  #publications .pubhead { gap: .1rem 1rem; margin-bottom: .65rem; }
+  #publications .pubhead { gap: .1rem 1rem; }
   #publications .pubhead a { font-size: var(--phone-detail-size); }
   /* Publication filter sizes are set with the other button rules below. */
   #publications .filter {
@@ -2025,7 +2025,7 @@ main h2 {
     min-height: 28px;        /* Visible height. Keep the larger touch area below. */
     min-width: 32px;
     padding: .25rem .55rem;
-    font-size: .7125rem;     /* Phone DOI label, 13px with a 16px base. */
+    font-size: .7125rem;     /* Phone DOI label, 11.4px with a 16px base. */
   }
   #publications .paper h3 {
     font-size: var(--phone-paper-size);
@@ -2048,17 +2048,17 @@ main h2 {
   /* Contact and footer */
   #opportunities .paths { gap: 0 1.25rem; margin-top: .7rem; }
   #opportunities .paths a, #contact :is(p,a) { font-size: var(--phone-detail-size); }
-  #contact { padding-block: 1.5rem 1rem; }
+  #contact > .wrap { padding-bottom: 1rem; }
   #contact p { line-height: 1.55; text-wrap: pretty; }
-  #contact .wrap { gap: .55rem; }
-  #contact .wrap > div { gap: 0 1rem; }
+  #contact h3 { font-size: var(--phone-entry-size); }
+  #contact .wrap > div { row-gap: 0; }
 }
 @media (max-width: 520px) {
   #opportunities .paths { flex-direction: column; }
-  #contact .wrap > div { justify-content: space-between; gap: 0 .75rem; }
-}
-@media (max-width: 365px) {
-  #contact .wrap > div { flex-direction: column; align-items: flex-start; }
+  #contact .wrap > div { grid-template-columns: repeat(2,minmax(0,max-content)); }
+  #contact .wrap a:last-child { grid-column: 1 / -1; justify-self: start; }
+  #contact .wrap a:last-child::before { display: none; }
+  #contact .wrap a { padding-block: 0; }
 }
 /* END PHONE VIEW */
 
@@ -2101,7 +2101,7 @@ main h2 {
   @container (max-width: 20rem) {
     #publications .filter { padding-inline: .35rem; }
   }
-  /* Extend each phone DOI link to a 44px tap target without enlarging its border. */
+  /* Extend the tap area around each DOI without enlarging its visible border. */
   #publications .doi::after { content: ""; position: absolute; inset: -5px -1px; }
 }
 
@@ -2145,4 +2145,22 @@ main h2 {
     overflow-wrap: anywhere;
   }
   header > .menubar #nav.open { box-shadow: 0 8px 14px rgb(25 29 53 / 7%); }
+}
+
+/* POSTAL ADDRESS AND PROFILE LINKS */
+#contact .wrap a + a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(var(--profile-gap) / -2);
+  width: .19rem;
+  height: .19rem;
+  border-radius: 50%;
+  background: var(--sub);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@media (max-width: 740px) {
+  #contact .address-comma, #contact .postal-address br { display: none; }
+  #contact [data-address-line] { display: block; }
 }
