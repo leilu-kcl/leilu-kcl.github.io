@@ -1173,13 +1173,21 @@ footer .wrap {
   max-width: var(--address-width);  /* Line 4 controls the address only. */
 }
 
+@media screen {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;  /* Top line on desktop and tablet. Phone height is on line 1879. */
+    background: #ebe9e9;  /* Top line colour on desktop and phone. */
+    pointer-events: none;
+    z-index: 20;
+  }
+}
+
 /* Fixed desktop sidebar */
 @media screen and (min-width:921px) {
-  html:has(body[data-layout="Sidebar"]) {
-    scroll-padding-top: 0;
-  }
-
-  /* Two-column layout */
+  html:has(body[data-layout="Sidebar"]) { scroll-padding-top: 0; }
   body[data-layout="Sidebar"] {
     --swidth: min(var(--side),27vw);
     --gap: clamp(28px,4vw,62px);
@@ -1189,14 +1197,6 @@ footer .wrap {
     width: min(91%,var(--pageWidth));
     margin: auto;
     border: 0;
-  }
-  body[data-layout="Sidebar"]:before {
-    position: fixed;
-    content: "";
-    inset: 0 0 auto;
-    height: 0px;  /* Optional desktop top line. */
-    background: var(--wine);
-    z-index: 20;
   }
   [data-layout="Sidebar"] header {
     position: sticky;
@@ -1876,7 +1876,7 @@ main h2 {
     --phone-grant-title-size: 1rem;   /* Funding project titles, e.g. EMBRACE */
     --phone-service-role-size: 1rem;  /* Editorial and service roles, e.g. Associate Editor */
   }
-
+  body::before { height: 2px; }  /* Top line on phones. */
   /* Reading width and section spacing */
   body[data-layout] .wrap:not(.menubar) {
     width: min(calc(100% - 2 * clamp(1rem, 5vw, 2rem)), 40rem);
