@@ -2250,44 +2250,46 @@ main h2 {
 /* Compact publication filters on phones */
 @media screen and (max-width: 740px) {
   #publications {
-    --phone-filter-size: .8125rem;  /* 13px at the default text size */
-    --phone-filter-height: 30px;    /* Minimum visible height */
-    --phone-filter-row-gap: 6px;    /* Space between the two rows */
+    --phone-filter-size: .875rem;   /* 14px at the default text size */
+    --phone-filter-height: 32px;    /* Minimum visible height */
+    --phone-filter-row-gap: 8px;    /* Space between the two rows */
   }
   #publications .pubhead { margin-bottom: .5rem; }
   #publications .tools .tabs {
-    max-width: min(100%, 20rem);
+    max-width: min(100%, 21rem);
     gap: var(--phone-filter-row-gap) 6px;
-    reading-flow: flex-visual;
+    justify-items: stretch;
   }
   #publications .filter {
     position: relative;
     font-size: var(--phone-filter-size);
     min-height: var(--phone-filter-height);
-    min-width: 32px;
+    min-width: 36px;
     padding: .25rem .4375rem;
   }
   @container (max-width: 19rem) {
     #publications .filter { padding-inline: .3125rem; }
   }
-  /* Extend each tap target towards the outside of its row. */
+  /* Extend the 32px button by 4px above and below for a 40px tap area. */
   #publications .filter::after {
     content: "";
     position: absolute;
-    inset: -8px -2px -4px;
+    inset: -5px -3px;
   }
-  #publications .filter:is([data-topic="Machine Learning"], [data-topic="Health Data Science"])::after {
-    inset-block: -4px -8px;
+  /* Equal-width phone filter rows. Each quoted group below is one row. */
+  #publications .tools .tabs {
+    display: grid;
+    grid-template-areas: "all clinical wearable" "machine machine health";
+    reading-flow: grid-rows;
   }
-  /* Leave room for extra rows when the reader enlarges text. */
-  @container (width < 17rem) {
-    #publications .tools .tabs { row-gap: 10px; }
-    #publications .tabs .filter::after { inset-block: -6px; }
+  #publications .filter[data-topic="All"] { grid-area: all; }
+  #publications .filter[data-topic="Clinical AI"] { grid-area: clinical; }
+  #publications .filter[data-topic="Wearable Computing"] { grid-area: wearable; }
+  #publications .filter[data-topic="Machine Learning"] { grid-area: machine; }
+  #publications .filter[data-topic="Health Data Science"] { grid-area: health; }
+  @container (width < 14rem) {
+    #publications .tools .tabs {
+      grid-template-areas: "all" "clinical" "wearable" "machine" "health";
+    }
   }
-  #publications .filter[data-topic="All"]::after {
-    inset-inline: -5px;
-  }
-  /* Reorder only the buttons on screen. Topic keys and paper assignments stay fixed. */
-  #publications .filter[data-topic="Machine Learning"] { order: 1; }
-  #publications .filter[data-topic="Health Data Science"] { order: 2; }
 }
