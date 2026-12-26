@@ -110,11 +110,16 @@ all('[data-filter]').forEach(a=>{
   const key=a.dataset.filter,label=labels.get(key);
   if(label)a.textContent=label+' papers';
 });
+const emptyTopic=document.createElement('p');
+emptyTopic.setAttribute('role','status');emptyTopic.hidden=true;
+emptyTopic.textContent='No papers are currently shown for this topic. Choose All to see the other papers.';
+one('#publications .tools').after(emptyTopic);
 function selectTopic(topic){
   for(const paper of papers){
     const groups=(paper.dataset.topics||paper.dataset.topic||'').split('|');
     paper.hidden=topic!=='All' && !groups.includes(topic);
   }
+  emptyTopic.hidden=topic==='All'||papers.some(p=>!p.hidden);
   tabs.forEach(t=>t.setAttribute('aria-pressed',t.dataset.topic===topic));
   requestAnimationFrame(updateNav);
 }
